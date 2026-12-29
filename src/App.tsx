@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowDownRight, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { Icons8Icon } from './components/Icons8Icon';
 import RotatingText from './components/RotatingText/RotatingText';
 import { SurfTicketCalculator, type RoomKey } from './components/SurfTicketCalculator';
 import {
@@ -13,12 +14,24 @@ import {
   SURF_SHEETS,
 } from './data/batuta';
 
-const REVEAL_EASE = [0.23, 1, 0.32, 1] as const;
+const REVEAL_EASE = [0.16, 1, 0.3, 1] as const;
 
 export function App() {
   const [reelIndex, setReelIndex] = useState<number>(0);
   const [selectedRoom, setSelectedRoom] = useState<RoomKey>('sea-view');
   const [activeQuoteIndex, setActiveQuoteIndex] = useState<number>(0);
+  const [scrollProgress, setScrollProgress] = useState<number>(0);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const vh = window.innerHeight || 900;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+      setScrollProgress(Math.min(1, Math.max(0, window.scrollY / maxScroll)));
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -39,6 +52,11 @@ export function App() {
 
   return (
     <div className="min-h-[100svh] bg-[var(--bg)] text-[var(--ink)]">
+      <div
+        aria-hidden="true"
+        className="scroll-progress"
+        style={{ transform: `scaleX(${scrollProgress})` }}
+      />
       {/* Top Navigation */}
       <header className="relative z-30 w-full px-5 pt-6 pb-4 md:px-8">
         <nav
@@ -52,10 +70,10 @@ export function App() {
             BATUTA
           </a>
 
-          <div className="flex items-center gap-5 sm:gap-7">
+          <div className="flex items-center gap-3.5 sm:gap-7">
             <a
               href="#rooms"
-              className="nav-link font-display text-[15px] font-semibold text-white"
+              className="nav-link font-display text-[14px] font-semibold text-white sm:text-[15px]"
             >
               Rooms
             </a>
@@ -67,7 +85,7 @@ export function App() {
             </a>
             <a
               href="#rates"
-              className="nav-link font-display text-[15px] font-semibold text-white"
+              className="nav-link font-display text-[14px] font-semibold text-white sm:text-[15px]"
             >
               Rates
             </a>
@@ -79,8 +97,9 @@ export function App() {
             </a>
             <a
               href="#rates"
-              className="btn-primary inline-flex h-10 items-center bg-[var(--accent)] px-4 font-display text-[15px] font-bold text-[var(--accent-ink)]"
+              className="btn-primary inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap bg-[var(--accent)] px-3.5 font-display text-[14px] font-bold text-[var(--accent-ink)] sm:px-4 sm:text-[15px]"
             >
+              <Icons8Icon name="surfing" color="111111" size={15} />
               Book direct
             </a>
           </div>
@@ -220,8 +239,9 @@ export function App() {
                 href="#rates"
                 className="btn-primary inline-flex h-13 items-center gap-2.5 bg-[var(--accent)] px-6 font-display text-[16px] font-bold text-[var(--accent-ink)]"
               >
+                <Icons8Icon name="surfing" color="111111" size={18} />
                 Plan your direct stay
-                <ArrowDownRight className="h-4 w-4" />
+                <Icons8Icon name="arrowRight" color="111111" size={16} />
               </a>
               <a
                 href="#rooms"
@@ -265,9 +285,9 @@ export function App() {
 
               <div className="relative z-10 mx-auto grid min-h-[92svh] max-w-[1376px] grid-cols-1 items-end px-5 py-10 md:px-8 lg:grid-cols-4 lg:items-center lg:py-16">
                 <motion.article
-                  initial={{ opacity: 0, y: 24 }}
+                  initial={{ opacity: 0.92, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.25 }}
+                  viewport={{ once: true, amount: 'some' }}
                   transition={{ duration: 0.55, ease: REVEAL_EASE }}
                   className={`${room.cardColumnClass} flex w-full flex-col justify-between bg-[var(--surface-ink)] p-6 text-white lg:min-h-[54svh] lg:p-7`}
                 >
@@ -313,7 +333,7 @@ export function App() {
                     className="btn-primary flex h-12 w-full cursor-pointer items-center justify-center gap-2 bg-[var(--accent)] px-4 font-display text-[15px] font-bold text-[var(--accent-ink)]"
                   >
                     Estimate this room
-                    <ArrowRight className="h-4 w-4" />
+                    <Icons8Icon name="arrowRight" color="111111" size={16} />
                   </button>
                 </motion.article>
               </div>
@@ -330,9 +350,9 @@ export function App() {
           <div className="mx-auto max-w-[1376px]">
             <motion.h2
               id="island-heading"
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0.92, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
+              viewport={{ once: true, amount: 'some' }}
               transition={{ duration: 0.55, ease: REVEAL_EASE }}
               className="mb-10 font-display text-[length:var(--step-display)] font-bold tracking-[-0.035em] text-white"
             >
@@ -351,9 +371,9 @@ export function App() {
                 >
                   <div className="flex flex-col justify-between p-6 sm:p-10 lg:col-span-5 lg:p-12">
                     <motion.h3
-                      initial={{ opacity: 0, y: 14 }}
+                      initial={{ opacity: 0.92, y: 12 }}
                       whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, amount: 0.2 }}
+                      viewport={{ once: true, amount: 'some' }}
                       transition={{ duration: 0.45, ease: REVEAL_EASE }}
                       className="font-display text-[length:var(--step-head)] font-bold leading-[1.02] tracking-[-0.03em]"
                     >
@@ -361,9 +381,9 @@ export function App() {
                     </motion.h3>
 
                     <motion.div
-                      initial={{ opacity: 0, y: 14 }}
+                      initial={{ opacity: 0.92, y: 12 }}
                       whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, amount: 0.2 }}
+                      viewport={{ once: true, amount: 'some' }}
                       transition={{ duration: 0.45, delay: 0.08, ease: REVEAL_EASE }}
                       className="mt-6 space-y-4 lg:mt-14"
                     >
@@ -389,7 +409,9 @@ export function App() {
                       width={1600}
                       height={1200}
                       loading="lazy"
-                      className="h-full w-full object-cover"
+                      className={`h-full w-full object-cover ${
+                        sheet.image.includes('aerial-thulusdhoo') ? 'scale-[1.12] object-left-top' : ''
+                      }`}
                     />
                   </div>
                 </article>
@@ -421,9 +443,9 @@ export function App() {
               <div className="relative z-10 flex h-full flex-col justify-between px-5 py-8 md:px-8 md:py-10">
                 <div className="my-auto text-center">
                   <motion.h2
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 0.92, y: 16 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.4 }}
+                    viewport={{ once: true, amount: 'some' }}
                     transition={{ duration: 0.55, ease: REVEAL_EASE }}
                     className="font-display text-[clamp(4.25rem,14vw,11rem)] font-extrabold leading-[0.88] tracking-[-0.045em] text-white"
                   >
@@ -448,9 +470,9 @@ export function App() {
           className="w-full bg-[var(--surface-deep)] px-5 py-20 md:px-8 md:py-32"
         >
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0.92, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
+            viewport={{ once: true, amount: 'some' }}
             transition={{ duration: 0.6, ease: REVEAL_EASE }}
           >
             <SurfTicketCalculator
@@ -470,9 +492,9 @@ export function App() {
             <div className="flex flex-wrap items-end justify-between gap-6">
               <motion.h2
                 id="reviews-heading"
-                initial={{ opacity: 0, y: 18 }}
+                initial={{ opacity: 0.92, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
+                viewport={{ once: true, amount: 'some' }}
                 transition={{ duration: 0.55, ease: REVEAL_EASE }}
                 className="font-display text-[clamp(2.5rem,7.2vw,6.2rem)] font-bold tracking-[-0.04em] text-white"
               >
@@ -591,9 +613,9 @@ export function App() {
             <div className="lg:col-span-3">
               <motion.h2
                 id="faq-heading"
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 0.92, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
+                viewport={{ once: true, amount: 'some' }}
                 transition={{ duration: 0.5, ease: REVEAL_EASE }}
                 className="font-display text-[clamp(1.75rem,2.4vw,2.25rem)] font-bold tracking-[-0.03em] text-white"
               >
@@ -644,10 +666,13 @@ export function App() {
                 Visit Batuta
               </h2>
 
-              <address className="mt-4 not-italic text-[16px] leading-[1.5] text-[var(--paper-muted)]">
-                {BATUTA_CONTACT.addressLine1}
-                <br />
-                {BATUTA_CONTACT.addressLine2}
+              <address className="mt-4 flex items-start gap-2 not-italic text-[16px] leading-[1.5] text-[var(--paper-muted)]">
+                <Icons8Icon name="location" color="0034eb" size={18} className="mt-1" />
+                <span>
+                  {BATUTA_CONTACT.addressLine1}
+                  <br />
+                  {BATUTA_CONTACT.addressLine2}
+                </span>
               </address>
 
               <dl className="mt-6 space-y-2.5 text-[15px] tabular-nums">
@@ -683,8 +708,9 @@ export function App() {
                 )}`}
                 target="_blank"
                 rel="noreferrer"
-                className="btn-primary mt-7 flex h-13 w-full items-center justify-center bg-[var(--accent)] font-display text-[16px] font-bold text-[var(--accent-ink)]"
+                className="btn-primary mt-7 flex h-13 w-full items-center justify-center gap-2 bg-[var(--accent)] font-display text-[16px] font-bold text-[var(--accent-ink)]"
               >
+                <Icons8Icon name="whatsapp" color="111111" size={18} />
                 Message desk on WhatsApp
               </a>
             </div>
@@ -708,31 +734,35 @@ export function App() {
                 className="btn-primary mt-8 inline-flex h-13 items-center gap-2.5 bg-[var(--accent)] px-7 font-display text-[length:var(--step-body)] font-bold text-[var(--accent-ink)]"
               >
                 Check direct room dates
-                <ArrowRight className="h-4 w-4" />
+                <Icons8Icon name="arrowRight" color="111111" size={16} />
               </a>
             </div>
 
-            <div className="flex flex-col gap-3 font-display text-[length:var(--step-body)] font-semibold lg:col-span-3 lg:col-start-10">
+            <div className="flex flex-col gap-3 font-display text-[length:var(--step-body)] font-semibold lg:col-span-4 lg:col-start-9">
               <a
                 href={`https://wa.me/${BATUTA_CONTACT.whatsappDigits}`}
                 target="_blank"
                 rel="noreferrer"
-                className="nav-link text-white"
+                className="nav-link inline-flex items-center gap-2 text-white"
               >
+                <Icons8Icon name="whatsapp" color="e9e34a" size={16} />
                 WhatsApp {BATUTA_CONTACT.phonePrimary}
               </a>
-              <a href={`mailto:${BATUTA_CONTACT.email}`} className="nav-link text-white">
+              <a href={`mailto:${BATUTA_CONTACT.email}`} className="nav-link inline-flex items-center gap-2 text-white">
+                <Icons8Icon name="mail" color="e9e34a" size={16} />
                 {BATUTA_CONTACT.email}
               </a>
               <a
                 href={BATUTA_CONTACT.instagram}
                 target="_blank"
                 rel="noreferrer"
-                className="nav-link text-white"
+                className="nav-link inline-flex items-center gap-2 text-white"
               >
+                <Icons8Icon name="surfing" color="e9e34a" size={16} />
                 Instagram {BATUTA_CONTACT.instagramHandle}
               </a>
-              <a href="#visit" className="nav-link text-[var(--muted)]">
+              <a href="#visit" className="nav-link inline-flex items-center gap-2 text-[var(--muted)]">
+                <Icons8Icon name="location" color="e9e34a" size={16} />
                 Sunrise, Randhaa Magu, Thulusdhoo
               </a>
             </div>
@@ -740,7 +770,10 @@ export function App() {
 
           <div className="mt-14 flex flex-wrap items-center justify-between gap-4 text-[length:var(--step-small)] text-[var(--muted)]">
             <p>
-              Batuta Maldives Travel and Tours Pvt Ltd · {BATUTA_CONTACT.registration}
+              Batuta Maldives Travel and Tours Pvt Ltd · {BATUTA_CONTACT.registration} ·{' '}
+              <a href="https://icons8.com" target="_blank" rel="noreferrer" className="underline hover:text-white">
+                Icons by Icons8
+              </a>
             </p>
             <p>Direct beachfront surf guesthouse · North Malé Atoll, Maldives</p>
           </div>

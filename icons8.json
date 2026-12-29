@@ -1,0 +1,21 @@
+{
+  "version": 2,
+  "icons": {
+    "pack": "m_sharp",
+    "sizes": [16, 18, 20, 24],
+    "color": "currentColor",
+    "items": {
+      "surfing": { "id": "3kSQtPCy3MX7", "commonName": "surf" },
+      "boat": { "id": "94941", "commonName": "yacht" },
+      "bed": { "id": "87309", "commonName": "bed" },
+      "location": { "id": "85353", "commonName": "marker" },
+      "whatsapp": { "id": "85396", "commonName": "whatsapp" },
+      "mail": { "id": "86885", "commonName": "mail" },
+      "arrowRight": { "id": "85563", "commonName": "right" }
+    }
+  },
+  "tokens": {
+    "iconColor": "--ink",
+    "accent": "--accent"
+  }
+}

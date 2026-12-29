@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Minus, Plus } from 'lucide-react';
+import { Icons8Icon } from './Icons8Icon';
 import { BATUTA_CONTACT } from '../data/batuta';
 
 export type RoomKey = 'sea-view' | 'standard';
@@ -117,7 +118,8 @@ export function SurfTicketCalculator({ selectedRoom, onSelectRoom }: SurfTicketC
             >
               Direct Surf Ticket
             </h2>
-            <p className="font-display text-[length:var(--step-small)] font-semibold text-[var(--paper-muted)] tabular-nums">
+            <p className="inline-flex items-center gap-1.5 font-display text-[length:var(--step-small)] font-semibold text-[var(--paper-muted)] tabular-nums">
+              <Icons8Icon name="boat" color="0034eb" size={16} />
               MLE to Thulusdhoo · 25 min
             </p>
           </div>
@@ -128,7 +130,10 @@ export function SurfTicketCalculator({ selectedRoom, onSelectRoom }: SurfTicketC
 
           {/* Room Selector */}
           <div className="mt-8">
-            <p className="font-display text-[15px] font-bold text-[var(--paper-ink)]">Room category</p>
+            <p className="inline-flex items-center gap-2 font-display text-[15px] font-bold text-[var(--paper-ink)]">
+              <Icons8Icon name="bed" color="0034eb" size={16} />
+              Room category
+            </p>
             <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {(Object.keys(ROOM_OPTIONS) as RoomKey[]).map((key) => {
                 const item = ROOM_OPTIONS[key];
@@ -374,14 +379,16 @@ export function SurfTicketCalculator({ selectedRoom, onSelectRoom }: SurfTicketC
               href={whatsappHref}
               target="_blank"
               rel="noreferrer"
-              className="btn-primary flex h-14 w-full items-center justify-center bg-[var(--accent)] px-4 font-display text-[length:var(--step-body)] font-bold text-[var(--accent-ink)]"
+              className="btn-primary flex h-14 w-full items-center justify-center gap-2 bg-[var(--accent)] px-4 font-display text-[length:var(--step-body)] font-bold text-[var(--accent-ink)]"
             >
+              <Icons8Icon name="whatsapp" color="111111" size={18} />
               Book direct on WhatsApp
             </a>
             <a
               href={mailtoHref}
-              className="flex h-12 w-full items-center justify-center bg-[var(--surface-deep)] px-4 font-display text-[length:var(--step-small)] font-semibold text-white hover:bg-[#14286b]"
+              className="flex h-12 w-full items-center justify-center gap-2 bg-[var(--surface-deep)] px-4 font-display text-[length:var(--step-small)] font-semibold text-white hover:bg-[#14286b]"
             >
+              <Icons8Icon name="mail" color="ffffff" size={16} />
               Send email inquiry
             </a>
           </div>
