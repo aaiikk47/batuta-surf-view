@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0034eb;
+  --surface: #0028bd;
+  --surface-deep: #091847;
+  --surface-reef: #0b246e;
+  --surface-ink: #071130;
+  --ink: #ffffff;
+  --muted: #dce4ff;
+  --accent: #e9e34a;
+  --accent-ink: #111111;
+  --paper: #f5f7fc;
+  --paper-ink: #081233;
+  --paper-muted: #394875;
+
+  --font-display: 'Libre Franklin', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Source Serif 4', Georgia, serif;
+
+  --step-small: clamp(0.875rem, 0.85rem + 0.12vw, 0.9375rem);
+  --step-body: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+  --step-lead: clamp(1.25rem, 1.12rem + 0.55vw, 1.55rem);
+  --step-head: clamp(2rem, 1.4rem + 2.4vw, 3.6rem);
+  --step-display: clamp(2.5rem, 2rem + 3.4vw, 5.1rem);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-size: var(--step-body);
+    line-height: 1.55;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 0.96;
+    margin: 0;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  button,
+  a {
+    transition: transform 160ms var(--ease-out), background-color 180ms ease, color 180ms ease, opacity 180ms ease;
+  }
+
+  button:active,
+  a:active {
+    transform: scale(0.97);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Slow ambient ocean scale on featured photography */
+@keyframes slow-drift {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.045);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.photo-drift {
+  animation: slow-drift 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover {
+    background-color: #f4ef6a;
+  }
+
+  .btn-secondary:hover {
+    background-color: #16308f;
+  }
+
+  .nav-link:hover {
+    color: var(--accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-drift {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
